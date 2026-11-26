@@ -3,17 +3,17 @@ import Carousel from "react-bootstrap/Carousel";
 
 // the sponsor list is hard-coded here, when the database is set up it should load from the server instead.
 const sponsors = [
-    { name: "Kona Ice", url: "https://www.kona-ice.com/local-site/kona-ice-of-south-san-joaquin-county/", logo: "" },
-    { name: "Clark Pest Control", url: "https://www.clarkpest.com/", logo: "" },
-    { name: "Trosien Orthodontics", url: "https://www.trosienorthodontics.com/", logo: "" },
-    { name: "All American Sports Academy", url: "https://allamericansportsacademy.net/", logo: "" },
+    { name: "Kona Ice", url: "https://www.kona-ice.com/local-site/kona-ice-of-south-san-joaquin-county/", logo: "/images/sponsors/kona_ice.png" },
+    { name: "Clark Pest Control", url: "https://www.clarkpest.com/", logo: "/images/sponsors/clark_pest_control.png" },
+    { name: "Trosien Orthodontics", url: "https://www.trosienorthodontics.com/", logo: "/images/sponsors/Trosien_Orthodontics.png" },
+    { name: "All American Sports Academy", url: "https://allamericansportsacademy.net/", logo: "/images/sponsors/all_american_sports_academy.png" },
     {
         name: "Dick's Sporting Goods",
         url: "https://www.dickssportinggoods.com/",
-        logo: "",
+        logo: "/images/sponsors/dicks_sporting_goods.png",
         coupon: "https://www.tracybaberuth.com/documents/dicks2026.pdf",
     },
-    { name: "Train Thought Landscapes", url: "https://www.trainathought.com/", logo: "" },
+    { name: "Traina Thought Landscapes", url: "https://www.trainathought.com/", logo: "/images/sponsors/traina_thought_landscapes.png" },
 ];
 
 // shuffling so the sponsors are in a different order every time
@@ -27,8 +27,8 @@ function shuffle(list) {
 }
 
 function sponsorsPerSlide() {
-    if (window.innerWidth >= 992) return 3;
-    if (window.innerWidth >= 576) return 2;
+    if (window.innerWidth > 992) return 3;
+    if (window.innerWidth >= 768 && window.innerWidth <= 992) return 2;
     return 1;
 }
 
@@ -47,7 +47,7 @@ function SponsorCard({ sponsor }) {
                     {...linkProps}
                 >
                     {sponsor.logo ? (
-                        <img src={sponsor.logo} alt={sponsor.name} className="img-fluid" />
+                        <img src={sponsor.logo} alt={sponsor.name} className="img-fluid sponsor-img" />
                     ) : (
                         <span className="sponsor-name">{sponsor.name}</span>
                     )}
@@ -58,11 +58,12 @@ function SponsorCard({ sponsor }) {
                         href={sponsor.coupon}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-warning btn-sm mx-auto mb-3"
+                        className="btn btn-warning btn-sm sponsor-coupon"
                     >
-                        <i className="bi bi-ticket-perforated" aria-hidden="true"></i> Get Coupon
+                        <i className="bi bi-ticket-perforated" aria-hidden="true" /> Coupon
                     </a>
                 )}
+
             </div>
         </div>
     );
@@ -81,19 +82,22 @@ function SponsorsSection() {
     }, []);
 
     const slides = [];
-    for (let i = 0; i < shuffledSponsors.length; i += perSlide) {
-        slides.push(shuffledSponsors.slice(i, i + perSlide));
+    if (shuffledSponsors.length <= perSlide) {
+        slides.push(shuffledSponsors); // everything fits on one slide
+    } else {
+        for (let i = 0; i < shuffledSponsors.length; i += perSlide) {
+            slides.push(
+                Array.from(
+                    { length: perSlide },
+                    (_, j) => shuffledSponsors[(i + j) % shuffledSponsors.length]
+                )
+            );
+        }
     }
 
     return (
         <section id="sponsors" className="tbr-sponsors py-4" aria-labelledby="sponsors-heading">
             <div className="container">
-                <div className="text-center mb-3">
-                    <h2 id="sponsors-heading" className="mb-1">
-                        Our Sponsors
-                    </h2>
-                    <p className="text-secondary mb-0">Their support</p>
-                </div>
 
                 <Carousel
                     key={perSlide}
@@ -107,7 +111,7 @@ function SponsorsSection() {
                 >
                     {slides.map((slide, index) => (
                         <Carousel.Item key={index}>
-                            <div className={`row row-cols-${perSlide} g-3 px-5`}>
+                            <div className={`row row-cols-${perSlide} g-2 px-5`}>
                                 {slide.map((sponsor) => (
                                     <SponsorCard key={sponsor.name} sponsor={sponsor} />
                                 ))}
@@ -115,12 +119,6 @@ function SponsorsSection() {
                         </Carousel.Item>
                     ))}
                 </Carousel>
-
-                <div className="text-center mt-3">
-                    <a href="#" className="btn btn-outline-primary btn-sm">
-                        View All sponsors
-                    </a>
-                </div>
             </div>
         </section>
     );

@@ -40,6 +40,7 @@ router.post("/register", async (request, response) => {
 
         return response.status(201).json({ message: "Account created successfully." });
     } catch (error) {
+        console.error("Registration failed:", error);
         if (error.code === "ER_DUP_ENTRY") {
             return response.status(409).json({ message: "An account with this email already exists." });
         }

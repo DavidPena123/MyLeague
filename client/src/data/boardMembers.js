@@ -15,7 +15,7 @@ const boardMembers = [
         name: "Ponch Martinez",
         phone: "+1 209-321-2209",
         email: "ponch@tracybaberuth.com",
-        photo: "",
+        photo: "/images/board/ponch.jpg",
     },
     {
         id: "vp-babe-ruth",
@@ -39,7 +39,7 @@ const boardMembers = [
         name: "Nicole Inigo",
         phone: "+1 209-712-2757",
         email: "nicole@tracybaberuth.com",
-        photo: "",
+        photo: "/images/board/nicole.jpg",
     },
     {
         id: "alt-secretary",
@@ -47,7 +47,7 @@ const boardMembers = [
         name: "Irma Parocua",
         phone: "+1 209-327-4720",
         email: "irma@tracybaberuth.com",
-        photo: "",
+        photo: "/images/board/irma.jpg",
     },
     {
         id: "sponsorship",
@@ -63,7 +63,7 @@ const boardMembers = [
         name: "Tasha Cunningham",
         phone: "+1 209-640-1065",
         email: "tasha@tracybaberuth.com",
-        photo: "",
+        photo: "/images/board/tasha.jpg",
     },
     {
         id: "equipment-manager-umpire-chief",
@@ -71,7 +71,7 @@ const boardMembers = [
         name: "Andrew Torres",
         phone: "+1 510-776-9872",
         email: "andrew@tracybaberuth.com",
-        photo: "",
+        photo: "/images/board/andrew.jpg",
     },
     {
         id: "tee-ball-player-agent",

@@ -15,10 +15,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
         <Route path="/verify-email" element={<EmailVerificationPage />} />
-        <Route
-          path="/league-information"
-          element={<LeagueInformationPage />}
-        />
+        <Route path="/league-information" element={<LeagueInformationPage />} />
         <Route path="/board" element={<BoardPage />} />
         <Route path="/login" element={<LoginPage />} />
       </Route>
