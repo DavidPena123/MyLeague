@@ -35,12 +35,12 @@ router.get("/upcoming", async (req, res) => {
     }
 
     let sql = `
-      SELECT
+    SELECT
         g.id,
-        ht.name AS home_team,
-        at.name AS away_team,
-        g.game_date,
-        g.game_time,
+        ht.name AS homeTeam,
+        at.name AS awayTeam,
+        g.game_date AS date,
+        g.game_time AS time,
         f.name AS field,
         d.name AS division,
         g.status
@@ -87,9 +87,9 @@ router.get("/upcoming", async (req, res) => {
       params.push(Number(limit));
     }
 
-    const [rows] = await pool.query(sql, params);
+    const [games] = await pool.query(sql, params);
 
-    res.json(rows);
+    res.json(games);
   } catch (err) {
     console.error(err);
     res.status(500).json({
