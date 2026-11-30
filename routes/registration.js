@@ -1,6 +1,7 @@
 const express = require("express");
 const pool = require("../db.js");
 const { hashPassword } = require("../utils/Password.js");
+const { createAndSendCode } = require("../utils/verificationCode.js");
 
 const router = express.Router();
 
@@ -33,10 +34,20 @@ router.post("/register", async (request, response) => {
 
         const passwordHash = await hashPassword(password);
 
-        await pool.execute(
+        const [result] = await pool.execute(
             "INSERT INTO `user` (email, password_hash, role, email_verified) VALUES (?, ?, ?, ?)",
             [address, passwordHash, "PARENT", false]
         );
+
+        try {
+            await createAndSendCode(result.insertId, address);
+        } catch (error) {
+            console.error("Verification email failed:", error.message);
+            return response.status(201).json({
+                message: "Account created, but we couldn't send the email. Choose Send it again on the next page.",
+                emailSent: false,
+            });
+        }
 
         return response.status(201).json({ message: "Account created successfully." });
     } catch (error) {
