@@ -61,8 +61,9 @@ function CreateAccountPage() {
                 body: JSON.stringify({ email, password: form.password }),
             });
 
+            const result = await response.json().catch(() => null);
+
             if (response.status !== 201) {
-                const result = await response.json().catch(() => null);
                 const message = typeof result?.message === 'string' && result.message
                     ? result.message
                     : 'Unable to create your account. Please try again later.';
@@ -76,7 +77,10 @@ function CreateAccountPage() {
             }
 
             setForm({ email, password: '', confirmPassword: '' });
-            navigate('/verify-email', { replace: true, state: { email } });
+            navigate('/verify-email', {
+                replace: true,
+                state: { email, emailSent: result === null ? null : result.emailSent !== false },
+            });
         } catch {
             setErrors({ submit: 'Unable to reach the server. Check your connection and try again.' });
         } finally {
