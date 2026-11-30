@@ -10,6 +10,7 @@ app.use(express.json());
 // API routes. Each new feature adds one line here.
 app.use("/api/health", require("./routes/health.js"));
 app.use("/api/auth", require("./routes/registration.js"));
+app.use("/api/games", require("./routes/games.js"));
 
 // Unknown /api URLs get JSON, not a web page.
 app.use("/api", (req, res) => {
