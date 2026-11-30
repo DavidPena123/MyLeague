@@ -5,7 +5,7 @@ import Button from 'react-bootstrap/Button'
 import Card from 'react-bootstrap/Card';
 import Form from 'react-bootstrap/Form';
 import { useState } from 'react';
-
+import { Link } from 'react-router-dom';
 
 function LoginPage() {
 
@@ -55,7 +55,11 @@ function LoginPage() {
                                 <Button type="submit" variant="primary" size="lg">Log in</Button>
                             </Form>
                         </Card.Body>
-                        <Card.Footer className="text-muted"></Card.Footer>
+                            <div className=" mt-3">
+                                <Button as={Link} to="/create-account" variant="link" className="py-2">
+                                    Create New Account
+                                </Button>
+                            </div>
                     </Card>
                 </Col>
             </Row>
