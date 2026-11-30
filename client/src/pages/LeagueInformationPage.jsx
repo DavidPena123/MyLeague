@@ -1,5 +1,6 @@
 
 import { Container } from "react-bootstrap";
+import DocumentsSection from "../components/DocumentSection.jsx";  //foxtrot-293 add documents to bottom of page
 
 const divisions = [
   {
@@ -78,7 +79,9 @@ function LeagueInformationPage() {
         {/* Division cards go here */}
       </section>
 
-      <section id="documents" className="py-4"></section>
+      <section id="documents" className="py-4">
+        <DocumentsSection />
+      </section>
     </Container>
   );
 }

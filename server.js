@@ -11,6 +11,7 @@ app.use(express.json());
 app.use("/api/health", require("./routes/health.js"));
 app.use("/api/auth", require("./routes/registration.js"));
 app.use("/api/games", require("./routes/games.js"));
+app.use("/api/documents", require("./routes/documents.js"));
 
 // Unknown /api URLs get JSON, not a web page.
 app.use("/api", (req, res) => {
