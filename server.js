@@ -1,5 +1,7 @@
 require("dotenv").config();
 const express = require("express");
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
 const path = require("path");
 const pool = require("./db.js");
 
@@ -7,9 +9,30 @@ const app = express();
 
 app.use(express.json());
 
+// Sessions: remember who is logged in. The store keeps them in a "sessions" table in MySQL,
+// which it creates by itself the first time the server starts. Must come before the API routes.
+if (!process.env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET is missing. Add it to .env.");
+}
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false, // only create a session once something (like a login) is saved in it
+    store: new MySQLStore({}, pool),
+    cookie: {
+      httpOnly: true, // JavaScript in the browser can't read the cookie
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production", // https only in production
+      maxAge: 2 * 60 * 60 * 1000, // 2 hours
+    },
+  })
+);
+
 // API routes. Each new feature adds one line here.
 app.use("/api/health", require("./routes/health.js"));
 app.use("/api/auth", require("./routes/registration.js"));
+app.use("/api/auth", require("./routes/login.js"));
 app.use("/api/games", require("./routes/games.js"));
 app.use("/api/documents", require("./routes/documents.js"));
 
